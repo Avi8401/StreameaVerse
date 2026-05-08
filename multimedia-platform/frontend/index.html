@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Azure-native multimedia sharing</p>
+        <h1>Upload. Curate. Share.</h1>
+        <p class="lede">Static frontend, App Service API, Blob media storage, Cosmos metadata, Logic App workflow support.</p>
+      </div>
+      <div class="status-card">
+        <span id="healthBadge">Checking API</span>
+        <p id="apiBase"></p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Create Asset</h2>
+        <form id="assetForm">
+          <input name="title" placeholder="Title" required />
+          <textarea name="description" placeholder="Description"></textarea>
+          <select name="media_type" required>
+            <option value="image">Image</option>
+            <option value="video">Video</option>
+            <option value="audio">Audio</option>
+          </select>
+          <input name="tags" placeholder="Tags, comma separated" />
+          <select name="visibility">
+            <option value="private">Private</option>
+            <option value="public">Public</option>
+          </select>
+          <button type="submit">Create Metadata</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Upload File</h2>
+        <form id="uploadForm">
+          <input name="assetId" placeholder="Asset ID" required />
+          <input name="file" type="file" required />
+          <button type="submit">Upload Media</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <h2>Assets</h2>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+        <div id="assetList" class="asset-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

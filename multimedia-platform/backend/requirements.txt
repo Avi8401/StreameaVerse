@@ -1,0 +1,8 @@
+Flask==3.0.3
+flask-cors==4.0.1
+python-dotenv==1.0.1
+azure-storage-blob==12.21.0
+azure-identity==1.17.1
+azure-cosmos==4.7.0
+pytest==8.3.2
+gunicorn==22.0.0

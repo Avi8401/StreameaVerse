@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2019-05-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "backendBaseUrl": {
+      "type": "String",
+      "defaultValue": "https://mediaforge-api.azurewebsites.net"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "operation": { "type": "string" },
+            "assetId": { "type": "string" },
+            "payload": { "type": "object" }
+          },
+          "required": [ "operation" ]
+        }
+      }
+    }
+  },
+  "actions": {
+    "route_by_operation": {
+      "type": "Switch",
+      "expression": "@triggerBody()?['operation']",
+      "cases": {
+        "create": {
+          "actions": {
+            "create_asset": {
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "@{parameters('backendBaseUrl')}/api/assets",
+                "body": "@triggerBody()?['payload']"
+              }
+            }
+          }
+        },
+        "read": {
+          "actions": {
+            "read_asset": {
+              "type": "Http",
+              "inputs": {
+                "method": "GET",
+                "uri": "@{parameters('backendBaseUrl')}/api/assets/@{triggerBody()?['assetId']}"
+              }
+            }
+          }
+        },
+        "update": {
+          "actions": {
+            "update_asset": {
+              "type": "Http",
+              "inputs": {
+                "method": "PATCH",
+                "uri": "@{parameters('backendBaseUrl')}/api/assets/@{triggerBody()?['assetId']}",
+                "body": "@triggerBody()?['payload']"
+              }
+            }
+          }
+        },
+        "delete": {
+          "actions": {
+            "delete_asset": {
+              "type": "Http",
+              "inputs": {
+                "method": "DELETE",
+                "uri": "@{parameters('backendBaseUrl')}/api/assets/@{triggerBody()?['assetId']}"
+              }
+            }
+          }
+        }
+      },
+      "default": {
+        "actions": {
+          "bad_request": {
+            "type": "Response",
+            "kind": "Http",
+            "inputs": {
+              "statusCode": 400,
+              "body": {
+                "error": "Unsupported operation."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {}
+}
